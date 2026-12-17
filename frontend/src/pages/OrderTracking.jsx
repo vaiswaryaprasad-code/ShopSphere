@@ -69,7 +69,7 @@ function OrderTracking() {
         }
 
         const response = await axios.get(
-          `http://127.0.0.1:8000/api/orders/my-orders/${id}/`,
+          `https://shopsphere-nv7i.onrender.com/api/orders/my-orders/${id}/`,
           {
             headers: {
               Authorization: `Token ${token}`

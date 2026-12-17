@@ -30,7 +30,7 @@ function Orders() {
 
     try {
       const response = await axios.get(
-        "http://127.0.0.1:8000/api/orders/my-orders/",
+        "https://shopsphere-nv7i.onrender.com/api/orders/my-orders/",
         {
           headers: {
             Authorization: `Token ${token}`,
@@ -64,7 +64,7 @@ function Orders() {
 
     try {
       const response = await axios.post(
-        `http://127.0.0.1:8000/api/orders/my-orders/${orderId}/cancel/`,
+        `https://shopsphere-nv7i.onrender.com/api/orders/my-orders/${orderId}/cancel/`,
         {},
         {
           headers: {

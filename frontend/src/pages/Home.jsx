@@ -112,7 +112,7 @@ function Home() {
 
   useEffect(() => {
     axios
-      .get("http://127.0.0.1:8000/api/products/")
+      .get("https://shopsphere-nv7i.onrender.com/api/products/")
       .then((response) => {
         setProducts(
           response.data.filter((product) => product.is_active)

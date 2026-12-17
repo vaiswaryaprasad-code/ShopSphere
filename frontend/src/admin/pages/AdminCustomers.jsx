@@ -11,7 +11,7 @@ function AdminCustomers() {
     const adminToken = localStorage.getItem("adminToken");
 
     axios
-      .get("http://127.0.0.1:8000/api/orders/", {
+      .get("https://shopsphere-nv7i.onrender.com/api/orders/", {
         headers: {
           Authorization: `Token ${adminToken}`
         }

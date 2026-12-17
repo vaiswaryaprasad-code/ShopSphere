@@ -20,7 +20,7 @@ import {
 
 import "./Addresses.css";
 
-const API = "http://127.0.0.1:8000/api/accounts/addresses/";
+const API = "https://shopsphere-nv7i.onrender.com/api/accounts/addresses/";
 
 function Addresses() {
   const [addresses, setAddresses] = useState([]);

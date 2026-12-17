@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { FiPlus, FiEdit, FiTrash2, FiX } from "react-icons/fi";
 
-const API = "http://127.0.0.1:8000/api/admin/categories/";
+const API = "https://shopsphere-nv7i.onrender.com/api/admin/categories/";
 
 function AdminCategories() {
   const [categories, setCategories] = useState([]);

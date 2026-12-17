@@ -55,7 +55,7 @@ function Navbar() {
 
     try {
       await axios.post(
-        "http://127.0.0.1:8000/api/accounts/logout/",
+        "https://shopsphere-nv7i.onrender.com/api/accounts/logout/",
         {},
         {
           headers: {

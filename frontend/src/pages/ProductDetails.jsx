@@ -15,7 +15,7 @@ import {
 import { useCart } from "../context/CartContext";
 import "./ProductDetails.css";
 
-const API = "http://127.0.0.1:8000/api/";
+const API = "https://shopsphere-nv7i.onrender.com/api/";
 
 function ProductDetails() {
   const { id } = useParams();

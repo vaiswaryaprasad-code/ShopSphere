@@ -41,7 +41,7 @@ function ChangePassword() {
       const token = localStorage.getItem("customerToken");
 
       const response = await axios.post(
-        "http://127.0.0.1:8000/api/accounts/change-password/",
+        "https://shopsphere-nv7i.onrender.com/api/accounts/change-password/",
         {
           old_password: formData.old_password,
           new_password: formData.new_password

@@ -25,7 +25,7 @@ function AdminOrders() {
 
   useEffect(() => {
     axios
-      .get("http://127.0.0.1:8000/api/orders/", {
+      .get("https://shopsphere-nv7i.onrender.com/api/orders/", {
         headers: authHeaders
       })
       .then((response) => {
@@ -44,7 +44,7 @@ function AdminOrders() {
 
     try {
       const response = await axios.patch(
-        `http://127.0.0.1:8000/api/orders/${orderId}/status/`,
+        `https://shopsphere-nv7i.onrender.com/api/orders/${orderId}/status/`,
         { status: newStatus },
         { headers: authHeaders }
       );

@@ -17,7 +17,7 @@ import {
 import { useCart } from "../context/CartContext.jsx";
 import "./Checkout.css";
 
-const API_URL = "http://127.0.0.1:8000/api/";
+const API_URL = "https://shopsphere-nv7i.onrender.com/api/";
 
 const loadRazorpayScript = () => {
   return new Promise((resolve) => {

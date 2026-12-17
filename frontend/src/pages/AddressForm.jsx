@@ -31,7 +31,7 @@ function AddressForm() {
     const fetchAddress = async () => {
       try {
         const response = await axios.get(
-          `http://127.0.0.1:8000/api/accounts/addresses/${id}/`,
+          `https://shopsphere-nv7i.onrender.com/api/accounts/addresses/${id}/`,
           {
             headers: { Authorization: `Token ${token}` }
           }
@@ -77,13 +77,13 @@ function AddressForm() {
 
       if (isEditing) {
         await axios.patch(
-          `http://127.0.0.1:8000/api/accounts/addresses/${id}/`,
+          `https://shopsphere-nv7i.onrender.com/api/accounts/addresses/${id}/`,
           formData,
           config
         );
       } else {
         await axios.post(
-          "http://127.0.0.1:8000/api/accounts/addresses/",
+          "https://shopsphere-nv7i.onrender.com/api/accounts/addresses/",
           formData,
           config
         );
