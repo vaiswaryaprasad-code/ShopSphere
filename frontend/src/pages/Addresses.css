@@ -1,0 +1,381 @@
+
+.ss-address-page {
+  min-height: 100vh;
+  background: #faf9ff;
+  padding: 55px 20px 75px;
+}
+
+.ss-address-container {
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+.ss-address-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #7047c6;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 30px;
+}
+
+.ss-address-back:hover {
+  color: #5230a3;
+}
+
+.ss-address-heading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.ss-address-eyebrow {
+  color: #8666c9;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.ss-address-heading-row h1 {
+  color: #252039;
+  font-size: 34px;
+  font-weight: 800;
+  margin: 9px 0;
+}
+
+.ss-address-heading-row p {
+  color: #858195;
+  font-size: 14px;
+  margin: 0;
+}
+
+.ss-address-add-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 20px;
+  border-radius: 10px;
+  background: #7047c6;
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  border: none;
+  transition: 0.2s ease;
+}
+
+.ss-address-add-btn:hover {
+  background: #5935a9;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.ss-address-count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #777087;
+  font-size: 13px;
+  margin-top: 28px;
+}
+
+.ss-address-count svg {
+  color: #7047c6;
+}
+
+.ss-address-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 17px;
+  border-radius: 10px;
+  margin-top: 25px;
+  font-size: 13px;
+}
+
+.ss-address-alert.error {
+  background: #fff0f0;
+  color: #c33b48;
+}
+
+.ss-address-alert.success {
+  background: #edfaf2;
+  color: #23824b;
+}
+
+.ss-address-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 23px;
+  margin-top: 32px;
+}
+
+.ss-address-card {
+  background: #fff;
+  border: 1px solid #ece8f5;
+  border-radius: 17px;
+  padding: 25px;
+  box-shadow: 0 5px 20px rgba(46, 30, 90, 0.035);
+  transition: 0.25s ease;
+}
+
+.ss-address-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(46, 30, 90, 0.08);
+}
+
+.ss-address-card.default {
+  border-color: #cbb9ef;
+}
+
+.ss-address-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 23px;
+}
+
+.ss-address-card-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  background: #f1ecfc;
+  color: #7047c6;
+  border-radius: 12px;
+  font-size: 19px;
+}
+
+.ss-address-default-badge,
+.ss-address-saved-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ss-address-default-badge {
+  background: #f0ebfc;
+  color: #7047c6;
+}
+
+.ss-address-saved-badge {
+  background: #f5f4f8;
+  color: #827d90;
+}
+
+.ss-address-person,
+.ss-address-phone,
+.ss-address-location {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.ss-address-person {
+  margin-bottom: 14px;
+}
+
+.ss-address-person svg,
+.ss-address-phone svg,
+.ss-address-location svg {
+  color: #8666c9;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ss-address-person h3 {
+  font-size: 17px;
+  font-weight: 750;
+  color: #29243b;
+  margin: 0;
+}
+
+.ss-address-phone {
+  color: #555064;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.ss-address-location {
+  color: #858195;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.ss-address-location p {
+  margin: 0;
+}
+
+.ss-address-card-divider {
+  height: 1px;
+  background: #efedf4;
+  margin: 22px 0 18px;
+}
+
+.ss-address-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.ss-address-actions button,
+.ss-address-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.ss-address-edit-btn {
+  background: #f0ebfc;
+  color: #7047c6;
+  border: 1px solid #e6dcf8;
+}
+
+.ss-address-edit-btn:hover {
+  background: #e4d9fa;
+  color: #5935a9;
+}
+
+.ss-address-delete-btn {
+  background: #fff3f3;
+  color: #d34b57;
+  border: 1px solid #f8dddd;
+}
+
+.ss-address-delete-btn:hover {
+  background: #ffe5e5;
+}
+
+.ss-address-default-btn {
+  background: #fff;
+  color: #6d647f;
+  border: 1px solid #e8e4ef;
+}
+
+.ss-address-default-btn:hover {
+  background: #f6f2ff;
+  color: #7047c6;
+  border-color: #d5c6f1;
+}
+
+.ss-address-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ss-address-loading {
+  text-align: center;
+  padding: 100px 20px;
+  color: #827d90;
+}
+
+.ss-address-loading .spinner-border {
+  color: #7047c6;
+}
+
+.ss-address-loading p {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.ss-address-empty {
+  margin-top: 35px;
+  background: #fff;
+  border: 1px solid #ece8f5;
+  border-radius: 18px;
+  text-align: center;
+  padding: 75px 20px;
+}
+
+.ss-address-empty-icon {
+  width: 75px;
+  height: 75px;
+  display: grid;
+  place-items: center;
+  background: #f1ecfc;
+  color: #7047c6;
+  border-radius: 50%;
+  font-size: 30px;
+  margin: 0 auto 22px;
+}
+
+.ss-address-empty h2 {
+  font-size: 21px;
+  font-weight: 750;
+  color: #29243b;
+}
+
+.ss-address-empty p {
+  max-width: 390px;
+  margin: 10px auto 23px;
+  color: #858195;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.ss-address-spin {
+  animation: ssAddressSpin 1s linear infinite;
+}
+
+@keyframes ssAddressSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 700px) {
+  .ss-address-page {
+    padding: 35px 15px 55px;
+  }
+
+  .ss-address-heading-row {
+    align-items: flex-start;
+  }
+
+  .ss-address-heading-row h1 {
+    font-size: 28px;
+  }
+
+  .ss-address-add-btn {
+    width: 100%;
+  }
+
+  .ss-address-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .ss-address-card {
+    padding: 20px;
+  }
+
+  .ss-address-actions {
+    gap: 7px;
+  }
+}
+
+@media (max-width: 400px) {
+  .ss-address-actions button,
+  .ss-address-actions a {
+    flex: 1;
+  }
+}

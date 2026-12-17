@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.sqlite3
+venv/
+env/
+.venv/
+
+# Secrets
+.env
+.env.*
+backend/.env
+
+# Customer private uploads
+backend/media/customer_profiles/
+
+# React
+node_modules/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
