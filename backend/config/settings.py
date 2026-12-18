@@ -127,7 +127,8 @@ if DATABASE_URL:
     DATABASES = {
         'default': dj_database_url.parse(
             DATABASE_URL,
-            conn_max_age=600
+            conn_max_age=600,
+            ssl_require=os.getenv("DB_SSL_REQUIRE", "False").lower() == "true"
         )
     }
 else:
@@ -186,7 +187,7 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 STORAGES = {
     'default': {
-        'BACKEND': 'django.core.files.storage.FileSystemStorage',
+        'BACKEND': 'store.cloudinary_storage.CloudinaryMediaStorage',
     },
     'staticfiles': {
         'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
@@ -201,6 +202,10 @@ STORAGES = {
 MEDIA_URL = '/media/'
 
 MEDIA_ROOT = BASE_DIR / 'media'
+
+# Keep serving local media files on deployments without external object storage.
+# Set SERVE_MEDIA=False once Cloudinary/S3 storage is configured.
+SERVE_MEDIA = os.getenv('SERVE_MEDIA', 'True').lower() == 'true'
 
 
 # --------------------------------------------------
@@ -218,7 +223,7 @@ CORS_ALLOWED_ORIGINS = [
     origin.strip()
     for origin in os.getenv(
         'CORS_ALLOWED_ORIGINS',
-        'http://localhost:5173'
+        'http://localhost:5173,http://127.0.0.1:5173'
     ).split(',')
     if origin.strip()
 ]
@@ -231,6 +236,11 @@ CSRF_TRUSTED_ORIGINS = [
     ).split(',')
     if origin.strip()
 ]
+
+if RENDER_EXTERNAL_HOSTNAME:
+    render_origin = f"https://{RENDER_EXTERNAL_HOSTNAME}"
+    if render_origin not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(render_origin)
 
 
 # --------------------------------------------------
