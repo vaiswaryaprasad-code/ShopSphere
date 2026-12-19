@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import "./AdminDashboard.css";
+
 import {
   FiShoppingBag,
   FiDollarSign,
@@ -108,14 +109,14 @@ function AdminDashboard() {
 
   if (error) {
     return (
-      <div className="container-fluid p-4">
+      <div className="container-fluid p-4 admin-dashboard">
         <div className="alert alert-danger">{error}</div>
       </div>
     );
   }
 
   return (
-    <div className="container-fluid p-4">
+    <div className="container-fluid p-4 admin-dashboard">
 
       <div className="mb-4">
         <h2 className="fw-bold">Dashboard Overview</h2>
