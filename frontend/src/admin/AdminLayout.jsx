@@ -8,24 +8,30 @@ import "./AdminLayout.css";
 function AdminLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const handleMenuToggle = () => {
+    setMenuOpen((previous) => !previous);
+  };
+
+  const handleMenuClose = () => {
+    setMenuOpen(false);
+  };
+
   return (
     <div className="admin-layout">
       <AdminSidebar
         isOpen={menuOpen}
-        onClose={() => setMenuOpen(false)}
+        onClose={handleMenuClose}
       />
 
       {menuOpen && (
         <div
           className="admin-sidebar-overlay"
-          onClick={() => setMenuOpen(false)}
+          onClick={handleMenuClose}
         />
       )}
 
       <div className="admin-layout-content">
-        <AdminNavbar
-          onMenuClick={() => setMenuOpen(!menuOpen)}
-        />
+        <AdminNavbar onMenuClick={handleMenuToggle} />
 
         <main className="admin-layout-main">
           <Outlet />
