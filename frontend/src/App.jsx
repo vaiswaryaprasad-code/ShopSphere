@@ -28,7 +28,8 @@ import AdminProducts from "./admin/pages/AdminProducts.jsx";
 import AdminOrders from "./admin/pages/AdminOrders.jsx";
 import AdminCustomers from "./admin/pages/AdminCustomers.jsx";
 import AdminCategories from "./admin/pages/AdminCategories.jsx";
-
+import { CompareProvider } from "./context/CompareContext.jsx";
+import Compare from "./pages/Compare.jsx";
 // Protect Admin Routes
 // Protect Admin Routes
 function ProtectedRoute({ children }) {
@@ -55,10 +56,12 @@ function AppContent() {
         <Route path="/" element={<Home />} />
         <Route path="/products" element={<Products />} />
         <Route path="/products/:id" element={<ProductDetails />} />
+        <Route path="/compare" element={<Compare />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/wishlist" element={<Wishlist />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        
         <Route
   path="/profile"
   element={
@@ -150,6 +153,7 @@ function AppContent() {
             </ProtectedRoute>
           }
         >
+          <Route index element={<Navigate to="dashboard" replace />} />
           <Route path="dashboard" element={<AdminDashboard />} />
           <Route path="products" element={<AdminProducts />} />
           <Route path="orders" element={<AdminOrders />} />
@@ -171,12 +175,16 @@ function App() {
   return (
     <CartProvider>
       <WishlistProvider>
-        <BrowserRouter>
-          <AppContent />
-        </BrowserRouter>
+        <CompareProvider>
+          <BrowserRouter>
+            <AppContent />
+          </BrowserRouter>
+        </CompareProvider>
       </WishlistProvider>
     </CartProvider>
   );
 }
+
+
 
 export default App;

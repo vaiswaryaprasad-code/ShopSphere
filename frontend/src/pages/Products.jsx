@@ -8,10 +8,13 @@ import {
   FiSearch,
   FiSliders,
   FiHeart,
-  FiArrowRight
+  FiArrowRight,
+  FiLayers
 } from "react-icons/fi";
 
 import { useWishlist } from "../context/WishlistContext.jsx";
+import { useCompare } from "../context/CompareContext.jsx";
+import { API_URL } from "../config/api.js";
 import "./Products.css";
 
 function Products() {
@@ -20,9 +23,18 @@ function Products() {
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("");
+  const [compareMessage, setCompareMessage] = useState("");
 
   const { addToWishlist, removeFromWishlist, isInWishlist } =
     useWishlist();
+
+  const {
+    addToCompare,
+    removeFromCompare,
+    isInCompare,
+    compareProducts,
+    maxCompareProducts
+  } = useCompare();
 
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -30,23 +42,34 @@ function Products() {
   const navbarSearch = searchParams.get("search") || "";
 
   const normalizeCategory = (value) =>
-    value.toLowerCase().replace(/[^a-z0-9]/g, "");
+    (value || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 
-  // Sync navbar search with product search
+  const categoryMatches = (product, target) => {
+    if (!target || target === "All") return true;
+
+    const normalizedTarget = normalizeCategory(target);
+    const normalizedName = normalizeCategory(product.category_name || "");
+    const normalizedSlug = normalizeCategory(product.category_slug || "");
+
+    return (
+      normalizedName === normalizedTarget ||
+      normalizedSlug === normalizedTarget ||
+      (normalizedTarget.length >= 4 && normalizedName.startsWith(normalizedTarget)) ||
+      (normalizedTarget.length >= 4 && normalizedSlug.startsWith(normalizedTarget))
+    );
+  };
+
   useEffect(() => {
     setSearch(navbarSearch);
   }, [navbarSearch]);
 
-  // Fetch products
   useEffect(() => {
     const fetchProducts = async () => {
       try {
         setLoading(true);
         setError("");
 
-        const response = await axios.get(
-          "https://shopsphere-nv7i.onrender.com/api/products/"
-        );
+        const response = await axios.get(`${API_URL}/products/`);
 
         const data = Array.isArray(response.data)
           ? response.data
@@ -64,7 +87,6 @@ function Products() {
     fetchProducts();
   }, []);
 
-  // Available categories
   const categories = [
     "All",
     ...new Set(
@@ -73,26 +95,21 @@ function Products() {
   ];
 
   const selectedCategoryName =
+    products.find((product) =>
+      categoryMatches(product, selectedCategory)
+    )?.category_name ||
     categories.find(
       (category) =>
         category !== "All" &&
-        normalizeCategory(category) ===
-          normalizeCategory(selectedCategory)
+        normalizeCategory(category) === normalizeCategory(selectedCategory)
     ) || "All";
 
-  // Filter and sort products
   const filteredProducts = products
     .filter((product) => {
       const productName = (product.name || "").toLowerCase();
 
-      const matchesSearch = productName.includes(
-        search.toLowerCase()
-      );
-
-      const matchesCategory =
-        selectedCategory === "All" ||
-        normalizeCategory(product.category_name || "") ===
-          normalizeCategory(selectedCategory);
+      const matchesSearch = productName.includes(search.toLowerCase());
+      const matchesCategory = categoryMatches(product, selectedCategory);
 
       return matchesSearch && matchesCategory;
     })
@@ -108,7 +125,6 @@ function Products() {
       return 0;
     });
 
-  // Category filter
   const handleCategoryChange = (value) => {
     const newParams = new URLSearchParams(searchParams);
 
@@ -121,7 +137,6 @@ function Products() {
     setSearchParams(newParams);
   };
 
-  // Search filter
   const handleSearchChange = (value) => {
     setSearch(value);
 
@@ -136,7 +151,6 @@ function Products() {
     setSearchParams(newParams);
   };
 
-  // Wishlist toggle
   const handleWishlist = (e, product) => {
     e.preventDefault();
     e.stopPropagation();
@@ -148,7 +162,19 @@ function Products() {
     }
   };
 
-  // Clear filters
+  const handleCompare = (product) => {
+    setCompareMessage("");
+
+    if (isInCompare(product.id)) {
+      removeFromCompare(product.id);
+      setCompareMessage(`${product.name} removed from comparison.`);
+      return;
+    }
+
+    const result = addToCompare(product);
+    setCompareMessage(result.message);
+  };
+
   const clearFilters = () => {
     setSearch("");
     setSort("");
@@ -158,7 +184,6 @@ function Products() {
   return (
     <main className="ss-products-page">
 
-      {/* PAGE HEADING */}
       <section className="ss-products-heading">
         <div>
           <span className="ss-products-eyebrow">
@@ -182,7 +207,6 @@ function Products() {
         </div>
       </section>
 
-      {/* SEARCH AND FILTERS */}
       <section className="ss-products-toolbar">
 
         <div className="ss-products-search">
@@ -205,9 +229,7 @@ function Products() {
           >
             {categories.map((category) => (
               <option key={category} value={category}>
-                {category === "All"
-                  ? "All Categories"
-                  : category}
+                {category === "All" ? "All Categories" : category}
               </option>
             ))}
           </select>
@@ -226,7 +248,27 @@ function Products() {
 
       </section>
 
-      {/* RESULTS COUNT */}
+      {/* COMPARISON STATUS */}
+      <div className="ss-compare-toolbar">
+        <div>
+          <FiLayers />
+          <span>
+            Compare Products ({compareProducts.length}/{maxCompareProducts})
+          </span>
+        </div>
+
+        <Link to="/compare" className="ss-compare-page-link">
+          View Comparison
+          <FiArrowRight />
+        </Link>
+      </div>
+
+      {compareMessage && (
+        <p className="ss-compare-message" role="status">
+          {compareMessage}
+        </p>
+      )}
+
       {!loading && !error && (
         <div className="ss-products-results">
           <p>
@@ -239,7 +281,6 @@ function Products() {
         </div>
       )}
 
-      {/* LOADING */}
       {loading && (
         <div className="ss-products-message">
           <div className="spinner-border" role="status"></div>
@@ -247,22 +288,17 @@ function Products() {
         </div>
       )}
 
-      {/* ERROR */}
       {error && (
         <div className="ss-products-error">
           {error}
         </div>
       )}
 
-      {/* PRODUCT GRID */}
       {!loading && !error && filteredProducts.length > 0 && (
         <section className="ss-products-grid">
 
           {filteredProducts.map((product) => (
-            <article
-              className="ss-product-card"
-              key={product.id}
-            >
+            <article className="ss-product-card" key={product.id}>
 
               <div className="ss-product-card-image">
 
@@ -315,8 +351,7 @@ function Products() {
               <div className="ss-product-card-content">
 
                 <span className="ss-product-category">
-                  {product.category_name ||
-                    "ShopSphere Collection"}
+                  {product.category_name || "ShopSphere Collection"}
                 </span>
 
                 <Link
@@ -338,11 +373,20 @@ function Products() {
                         : "ss-product-stock unavailable"
                     }
                   >
-                    {product.stock > 0
-                      ? "In Stock"
-                      : "Unavailable"}
+                    {product.stock > 0 ? "In Stock" : "Unavailable"}
                   </span>
                 </div>
+
+                <button
+                  type="button"
+                  className={`ss-product-compare-btn ${
+                    isInCompare(product.id) ? "active" : ""
+                  }`}
+                  onClick={() => handleCompare(product)}
+                >
+                  <FiLayers />
+                  {isInCompare(product.id) ? "Added to Compare" : "Compare"}
+                </button>
 
                 <Link
                   to={`/products/${product.id}`}
@@ -359,7 +403,6 @@ function Products() {
         </section>
       )}
 
-      {/* EMPTY STATE */}
       {!loading && !error && filteredProducts.length === 0 && (
         <div className="ss-products-empty">
 
@@ -373,10 +416,7 @@ function Products() {
             Try another search term or select a different category.
           </p>
 
-          <button
-            type="button"
-            onClick={clearFilters}
-          >
+          <button type="button" onClick={clearFilters}>
             Clear Filters
           </button>
 
