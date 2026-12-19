@@ -234,10 +234,10 @@ function Navbar() {
           </Link>
 
           <Link
-            to="/products?category=health-fitness"
+            to="/products?category=Sports-fitness"
             onClick={closeMobileMenu}
           >
-            Health & Fitness
+            Sports & Fitness
           </Link>
 
           <Link to="/orders" onClick={closeMobileMenu}>
