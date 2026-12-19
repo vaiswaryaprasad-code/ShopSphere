@@ -11,11 +11,10 @@ import {
   FiHeart,
   FiPackage,
   FiMenu,
-  FiX,
-  FiTag,
-  FiArrowRight
+  FiX
 } from "react-icons/fi";
 
+import { API_URL } from "../config/api.js";
 import "./Navbar.css";
 
 function Navbar() {
@@ -55,7 +54,7 @@ function Navbar() {
 
     try {
       await axios.post(
-        "https://shopsphere-nv7i.onrender.com/api/accounts/logout/",
+        `${API_URL}/accounts/logout/`,
         {},
         {
           headers: {
@@ -86,7 +85,7 @@ function Navbar() {
 
       {/* Announcement Bar */}
       <div className="ss-announcement">
-        
+
       </div>
 
       {/* Main Header */}
@@ -232,6 +231,13 @@ function Navbar() {
             onClick={closeMobileMenu}
           >
             Home & Living
+          </Link>
+
+          <Link
+            to="/products?category=health-fitness"
+            onClick={closeMobileMenu}
+          >
+            Health & Fitness
           </Link>
 
           <Link to="/orders" onClick={closeMobileMenu}>
