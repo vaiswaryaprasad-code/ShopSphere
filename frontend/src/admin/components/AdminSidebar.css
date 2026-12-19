@@ -1,0 +1,152 @@
+
+/* DESKTOP SIDEBAR */
+
+.admin-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 250px;
+  height: 100vh;
+  min-height: 100vh;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  background: #212529 !important;
+  color: #ffffff;
+  z-index: 1100;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.admin-sidebar-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.admin-sidebar-title {
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.admin-sidebar-heading {
+  color: #adb5bd;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.admin-sidebar-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-sidebar .admin-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  color: #ced4da;
+  text-decoration: none;
+  font-size: 15px;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+  box-sizing: border-box;
+}
+
+.admin-sidebar .admin-link:hover {
+  background: #343a40;
+  color: #ffffff;
+}
+
+.admin-sidebar .admin-link.active {
+  background: #0d6efd;
+  color: #ffffff;
+}
+
+.admin-sidebar .admin-link svg {
+  font-size: 19px;
+  flex-shrink: 0;
+}
+
+.admin-sidebar-bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-sidebar .admin-logout {
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.admin-sidebar-close {
+  display: none;
+  color: white;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* MOBILE SIDEBAR */
+
+@media (max-width: 768px) {
+  .admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    max-width: 85vw;
+    height: 100dvh;
+    min-height: 100dvh;
+    padding: 24px 16px;
+    background: #212529 !important;
+    box-shadow: 8px 0 25px rgba(0, 0, 0, 0.25);
+    transform: translateX(-105%);
+    transition: transform 0.3s ease;
+    z-index: 1100;
+  }
+
+  .admin-sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+
+  .admin-sidebar-header {
+    justify-content: space-between;
+    margin-bottom: 32px;
+  }
+
+  .admin-sidebar-title {
+    font-size: 22px;
+  }
+
+  .admin-sidebar-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+  }
+
+  .admin-sidebar-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .admin-sidebar .admin-link {
+    padding: 13px 14px;
+    font-size: 15px;
+  }
+
+  .admin-sidebar-bottom {
+    margin-top: auto;
+  }
+}

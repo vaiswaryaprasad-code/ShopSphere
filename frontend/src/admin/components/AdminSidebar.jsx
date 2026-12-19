@@ -1,64 +1,103 @@
 
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
+import axios from "axios";
 import {
   FiGrid,
   FiShoppingBag,
   FiPackage,
   FiUsers,
   FiTag,
-  FiLogOut
+  FiLogOut,
+  FiArrowLeft,
+  FiX
 } from "react-icons/fi";
+import { API_URL } from "../../config/api.js";
+import "./AdminSidebar.css";
 
-function AdminSidebar() {
+function AdminSidebar({ isOpen, onClose }) {
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    const adminToken = localStorage.getItem("adminToken");
+
+    try {
+      if (adminToken) {
+        await axios.post(
+          `${API_URL}/accounts/logout/`,
+          {},
+          {
+            headers: {
+              Authorization: `Token ${adminToken}`
+            }
+          }
+        );
+      }
+    } catch (error) {
+      console.error("Admin logout error:", error);
+    } finally {
+      localStorage.removeItem("adminToken");
+      localStorage.removeItem("adminUsername");
+      navigate("/admin/login");
+    }
+  };
+
+  const handleNavigation = () => {
+    onClose?.();
+  };
+
   return (
-    <div
-      className="bg-dark text-white p-3"
-      style={{
-        width: "250px",
-        minHeight: "100vh",
-        position: "fixed",
-        top: 0,
-        left: 0
-      }}
-    >
-      <h4 className="fw-bold text-center mb-4">
-        ShopSphere
-      </h4>
+    <aside className={`admin-sidebar ${isOpen ? "sidebar-open" : ""}`}>
+      <div className="admin-sidebar-header">
+        <h4 className="admin-sidebar-title">ShopSphere</h4>
 
-      <p className="text-secondary small fw-bold">
-        ADMIN MENU
-      </p>
-
-      <div className="d-flex flex-column gap-2">
-
-        <NavLink to="/admin/dashboard" className="admin-link">
-          <FiGrid /> Dashboard
-        </NavLink>
-
-        <NavLink to="/admin/products" className="admin-link">
-          <FiShoppingBag /> Products
-        </NavLink>
-
-        <NavLink to="/admin/orders" className="admin-link">
-          <FiPackage /> Orders
-        </NavLink>
-
-        <NavLink to="/admin/customers" className="admin-link">
-          <FiUsers /> Customers
-        </NavLink>
-
-        <NavLink to="/admin/categories" className="admin-link">
-          <FiTag /> Categories
-        </NavLink>
-
+        <button
+          type="button"
+          className="admin-sidebar-close"
+          onClick={onClose}
+          aria-label="Close menu"
+        >
+          <FiX size={24} />
+        </button>
       </div>
 
-      <div className="mt-5">
-        <NavLink to="/" className="admin-link">
-          <FiLogOut /> Back to Store
+      <p className="admin-sidebar-heading">ADMIN MENU</p>
+
+      <nav className="admin-sidebar-links">
+        <NavLink onClick={handleNavigation} to="/admin/dashboard" className="admin-link">
+          <FiGrid /> <span>Dashboard</span>
         </NavLink>
+
+        <NavLink onClick={handleNavigation} to="/admin/products" className="admin-link">
+          <FiShoppingBag /> <span>Products</span>
+        </NavLink>
+
+        <NavLink onClick={handleNavigation} to="/admin/orders" className="admin-link">
+          <FiPackage /> <span>Orders</span>
+        </NavLink>
+
+        <NavLink onClick={handleNavigation} to="/admin/customers" className="admin-link">
+          <FiUsers /> <span>Customers</span>
+        </NavLink>
+
+        <NavLink onClick={handleNavigation} to="/admin/categories" className="admin-link">
+          <FiTag /> <span>Categories</span>
+        </NavLink>
+      </nav>
+
+      <div className="admin-sidebar-bottom">
+        <NavLink onClick={handleNavigation} to="/" className="admin-link">
+          <FiArrowLeft /> <span>Back to Store</span>
+        </NavLink>
+
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="admin-link admin-logout"
+        >
+          <FiLogOut /> <span>Logout</span>
+        </button>
       </div>
-    </div>
+    </aside>
   );
 }
 

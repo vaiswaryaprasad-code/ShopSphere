@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import axios from "axios";
-
+import "./AdminDashboard.css";
 import {
   FiShoppingBag,
   FiDollarSign,
@@ -25,6 +25,8 @@ import {
   Legend
 } from "recharts";
 
+import { API_URL } from "../../config/api.js";
+
 function AdminDashboard() {
   const [stats, setStats] = useState({
     total_sales: 0,
@@ -44,7 +46,7 @@ function AdminDashboard() {
     const adminToken = localStorage.getItem("adminToken");
 
     axios
-      .get("https://shopsphere-nv7i.onrender.com/api/admin/dashboard/", {
+      .get(`${API_URL}/admin/dashboard/`, {
         headers: {
           Authorization: `Token ${adminToken}`
         }
@@ -98,7 +100,7 @@ function AdminDashboard() {
 
   if (loading) {
     return (
-      <div className="container-fluid p-4">
+      <div className="container-fluid p-4 admin-dashboard">
         Loading dashboard...
       </div>
     );

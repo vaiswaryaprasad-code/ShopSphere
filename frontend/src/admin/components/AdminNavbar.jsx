@@ -1,16 +1,30 @@
 
-import { FiBell, FiUser, FiSearch } from "react-icons/fi";
+import { FiBell, FiUser, FiSearch, FiMenu } from "react-icons/fi";
+import "./AdminNavbar.css";
 
-function AdminNavbar() {
+function AdminNavbar({ onMenuClick }) {
   return (
-    <nav className="navbar bg-white shadow-sm px-4 py-3">
-      <div className="container-fluid">
+    <nav className="admin-navbar navbar bg-white shadow-sm">
+      <div className="admin-navbar-container">
 
-        <form className="d-flex" onSubmit={(e) => e.preventDefault()}>
+        <button
+          type="button"
+          className="admin-menu-toggle"
+          onClick={onMenuClick}
+          aria-label="Toggle admin menu"
+        >
+          <FiMenu size={25} />
+        </button>
+
+        <form
+          className="admin-navbar-search"
+          onSubmit={(e) => e.preventDefault()}
+        >
           <div className="input-group">
             <span className="input-group-text bg-light border-end-0">
               <FiSearch />
             </span>
+
             <input
               type="search"
               className="form-control bg-light border-start-0"
@@ -19,16 +33,17 @@ function AdminNavbar() {
           </div>
         </form>
 
-        <div className="d-flex align-items-center gap-4">
-          <button className="btn btn-light position-relative">
+        <div className="admin-navbar-profile">
+          <button
+            type="button"
+            className="btn btn-light"
+            aria-label="Notifications"
+          >
             <FiBell size={20} />
           </button>
 
-          <div className="d-flex align-items-center gap-2">
-            <div
-              className="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center"
-              style={{ width: "38px", height: "38px" }}
-            >
+          <div className="admin-navbar-user">
+            <div className="admin-navbar-avatar">
               <FiUser />
             </div>
 

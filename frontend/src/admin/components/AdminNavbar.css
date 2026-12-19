@@ -1,0 +1,28 @@
+.admin-menu-toggle {
+  display: none;
+  border: none;
+  background: transparent;
+  color: #212529;
+  padding: 5px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .admin-menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .admin-navbar-container {
+    flex-wrap: wrap;
+  }
+
+  .admin-navbar-search {
+    display: none;
+  }
+
+  .admin-navbar-profile {
+    margin-left: auto;
+  }
+}
